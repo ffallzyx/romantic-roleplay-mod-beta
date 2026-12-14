@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "id": "romanticroleplay",
+  "version": "${version}",
+  "name": "Romantic Roleplay",
+  "description": "Mod roleplay romantis non-eksplisit untuk server dan client: bergandengan tangan, tidur bersama, pelukan, dan headpat.",
+  "authors": [
+    "CustomMod"
+  ],
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "com.roleplay.romantic.RomanticRoleplayMod"
+    ],
+    "client": [
+      "com.roleplay.romantic.RomanticRoleplayClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.18.1",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
