@@ -61,7 +61,7 @@ public final class RomanticManager {
                     .withStyle(ChatFormatting.GRAY));
             return;
         }
-        ServerPlayer requester = target.getServer().getPlayerList().getPlayer(req.requesterId());
+        ServerPlayer requester = target.level().getServer().getPlayerList().getPlayer(req.requesterId());
         if (requester == null || requester.level() != target.level()) {
             target.sendSystemMessage(Component.literal("Pemain yang mengajak sudah tidak berada di dekatmu.")
                     .withStyle(ChatFormatting.RED));
@@ -83,7 +83,7 @@ public final class RomanticManager {
                     .withStyle(ChatFormatting.GRAY));
             return;
         }
-        ServerPlayer requester = target.getServer().getPlayerList().getPlayer(req.requesterId());
+        ServerPlayer requester = target.level().getServer().getPlayerList().getPlayer(req.requesterId());
         target.sendSystemMessage(Component.literal("Permintaan ditolak.").withStyle(ChatFormatting.GRAY));
         if (requester != null) {
             requester.sendSystemMessage(Component.literal(target.getName().getString() + " menolak ajakan gandengan tangan.")
@@ -95,7 +95,7 @@ public final class RomanticManager {
         UUID removedLeader = ACTIVE_HAND_HOLDS.remove(player.getUUID());
         if (removedLeader != null && notify) {
             player.sendSystemMessage(Component.literal("Gandengan tangan dilepas.").withStyle(ChatFormatting.GRAY));
-            ServerPlayer leader = player.getServer().getPlayerList().getPlayer(removedLeader);
+            ServerPlayer leader = player.level().getServer().getPlayerList().getPlayer(removedLeader);
             if (leader != null) {
                 leader.sendSystemMessage(Component.literal(player.getName().getString() + " melepas gandengan tangan.")
                         .withStyle(ChatFormatting.GRAY));
@@ -108,7 +108,7 @@ public final class RomanticManager {
         while (it.hasNext()) {
             Map.Entry<UUID, UUID> entry = it.next();
             if (entry.getValue().equals(player.getUUID())) {
-                ServerPlayer follower = player.getServer().getPlayerList().getPlayer(entry.getKey());
+                ServerPlayer follower = player.level().getServer().getPlayerList().getPlayer(entry.getKey());
                 it.remove();
                 if (notify) {
                     player.sendSystemMessage(Component.literal("Gandengan tangan dilepas.").withStyle(ChatFormatting.GRAY));
