@@ -4,73 +4,113 @@ import com.mojang.brigadier.CommandDispatcher;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.arguments.EntityArgument;
-import net.minecraft.server.level.ServerPlayer;
 
 public final class RomanticCommands {
     private RomanticCommands() {}
 
     public static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
-        // /gandeng <pemain>
         dispatcher.register(Commands.literal("gandeng")
                 .then(Commands.argument("target", EntityArgument.player())
                         .executes(ctx -> {
-                            ServerPlayer sender = ctx.getSource().getPlayerOrException();
-                            ServerPlayer target = EntityArgument.getPlayer(ctx, "target");
-                            RomanticManager.sendHandHoldRequest(sender, target);
+                            RomanticManager.sendHandHoldRequest(
+                                    ctx.getSource().getPlayerOrException(),
+                                    EntityArgument.getPlayer(ctx, "target"));
                             return 1;
                         })));
 
-        // /terima
         dispatcher.register(Commands.literal("terima")
                 .executes(ctx -> {
-                    ServerPlayer player = ctx.getSource().getPlayerOrException();
-                    RomanticManager.acceptRequest(player);
+                    RomanticManager.acceptRequest(ctx.getSource().getPlayerOrException());
                     return 1;
                 }));
 
-        // /tolak
         dispatcher.register(Commands.literal("tolak")
                 .executes(ctx -> {
-                    ServerPlayer player = ctx.getSource().getPlayerOrException();
-                    RomanticManager.declineRequest(player);
+                    RomanticManager.declineRequest(ctx.getSource().getPlayerOrException());
                     return 1;
                 }));
 
-        // /lepas
         dispatcher.register(Commands.literal("lepas")
                 .executes(ctx -> {
-                    ServerPlayer player = ctx.getSource().getPlayerOrException();
-                    RomanticManager.releaseHandHold(player, true);
+                    RomanticManager.releaseHandHold(ctx.getSource().getPlayerOrException(), true);
                     return 1;
                 }));
 
-        // /peluk <pemain>
         dispatcher.register(Commands.literal("peluk")
                 .then(Commands.argument("target", EntityArgument.player())
                         .executes(ctx -> {
-                            ServerPlayer sender = ctx.getSource().getPlayerOrException();
-                            ServerPlayer target = EntityArgument.getPlayer(ctx, "target");
-                            RomanticManager.hugPlayer(sender, target);
+                            RomanticManager.hugPlayer(
+                                    ctx.getSource().getPlayerOrException(),
+                                    EntityArgument.getPlayer(ctx, "target"));
                             return 1;
                         })));
 
-        // /elus <pemain>
+        dispatcher.register(Commands.literal("pelukbelakang")
+                .then(Commands.argument("target", EntityArgument.player())
+                        .executes(ctx -> {
+                            RomanticManager.backHugPlayer(
+                                    ctx.getSource().getPlayerOrException(),
+                                    EntityArgument.getPlayer(ctx, "target"));
+                            return 1;
+                        })));
+
+        dispatcher.register(Commands.literal("gendong")
+                .then(Commands.argument("target", EntityArgument.player())
+                        .executes(ctx -> {
+                            RomanticManager.piggybackPlayer(
+                                    ctx.getSource().getPlayerOrException(),
+                                    EntityArgument.getPlayer(ctx, "target"));
+                            return 1;
+                        })));
+
+        dispatcher.register(Commands.literal("piggyback")
+                .then(Commands.argument("target", EntityArgument.player())
+                        .executes(ctx -> {
+                            RomanticManager.piggybackPlayer(
+                                    ctx.getSource().getPlayerOrException(),
+                                    EntityArgument.getPlayer(ctx, "target"));
+                            return 1;
+                        })));
+
+        dispatcher.register(Commands.literal("turun")
+                .executes(ctx -> {
+                    RomanticManager.dismountPiggyback(ctx.getSource().getPlayerOrException());
+                    return 1;
+                }));
+
+        dispatcher.register(Commands.literal("cium")
+                .then(Commands.argument("target", EntityArgument.player())
+                        .executes(ctx -> {
+                            RomanticManager.kissPlayer(
+                                    ctx.getSource().getPlayerOrException(),
+                                    EntityArgument.getPlayer(ctx, "target"));
+                            return 1;
+                        })));
+
+        dispatcher.register(Commands.literal("kiss")
+                .then(Commands.argument("target", EntityArgument.player())
+                        .executes(ctx -> {
+                            RomanticManager.kissPlayer(
+                                    ctx.getSource().getPlayerOrException(),
+                                    EntityArgument.getPlayer(ctx, "target"));
+                            return 1;
+                        })));
+
         dispatcher.register(Commands.literal("elus")
                 .then(Commands.argument("target", EntityArgument.player())
                         .executes(ctx -> {
-                            ServerPlayer sender = ctx.getSource().getPlayerOrException();
-                            ServerPlayer target = EntityArgument.getPlayer(ctx, "target");
-                            RomanticManager.headpatPlayer(sender, target);
+                            RomanticManager.headpatPlayer(
+                                    ctx.getSource().getPlayerOrException(),
+                                    EntityArgument.getPlayer(ctx, "target"));
                             return 1;
                         })));
 
-        // /tidurbersama <pemain>
         dispatcher.register(Commands.literal("tidurbersama")
                 .then(Commands.argument("target", EntityArgument.player())
                         .executes(ctx -> {
-                            ServerPlayer sender = ctx.getSource().getPlayerOrException();
-                            ServerPlayer target = EntityArgument.getPlayer(ctx, "target");
-                            RomanticManager.coSleepWithPlayer(sender, target);
+                            RomanticManager.coSleepWithPlayer(
+                                    ctx.getSource().getPlayerOrException(),
+                                    EntityArgument.getPlayer(ctx, "target"));
                             return 1;
                         })));
     }

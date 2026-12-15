@@ -3,7 +3,7 @@
   "id": "romanticroleplay",
   "version": "${version}",
   "name": "Romantic Roleplay",
-  "description": "Mod roleplay romantis non-eksplisit untuk server dan client: bergandengan tangan, tidur bersama, pelukan, dan headpat.",
+  "description": "Mod roleplay romantis dengan menu interaksi GUI (Shift + Klik Kanan pemain): gandengan, peluk, peluk dari belakang, piggyback, cium, headpat, dan tidur bersama.",
   "authors": [
     "CustomMod"
   ],
@@ -17,6 +17,9 @@
       "com.roleplay.romantic.RomanticRoleplayClient"
     ]
   },
+  "mixins": [
+    "romanticroleplay.mixins.json"
+  ],
   "depends": {
     "fabricloader": ">=0.18.1",
     "minecraft": "~1.21.11",
